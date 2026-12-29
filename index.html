@@ -1,0 +1,1229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chronicles of the Cabbage</title>
+<meta name="description" content="Enter the Forgotten Kingdom. Discover the Chronicles of the Cabbage, a most unfortunate fantasy prophecy.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #17121d;
+  --panel: #241b2b;
+  --panel2: #302438;
+  --gold: #c9a96e;
+  --gold-light: #ead5a3;
+  --cream: #e9dfc9;
+  --muted: #aa9aaf;
+  --purple: #80618d;
+  --border: rgba(201,169,110,.3);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:Inter,sans-serif;
+}
+
+button { font:inherit; cursor:pointer; }
+
+header {
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:#110d16;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo {
+  font-family:Cinzel,serif;
+  color:var(--gold-light);
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:15px;
+}
+
+nav { display:flex; gap:20px; }
+
+nav button {
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+nav button:hover, nav button.active { color:var(--gold-light); }
+
+.menu-button {
+  display:none;
+  background:none;
+  border:1px solid var(--border);
+  color:var(--gold);
+  padding:8px 12px;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.hero {
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 20px;
+  background:
+    linear-gradient(180deg,rgba(23,18,29,.25),#17121d 100%),
+    linear-gradient(90deg,rgba(23,18,29,.5),rgba(23,18,29,.15)),
+    url('assets/cover.webp') center 30%/cover;
+}
+
+.hero-content { max-width:750px; }
+
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:5px;
+  font-size:11px;
+  margin-bottom:22px;
+}
+
+h1,h2,h3 {
+  font-family:Cinzel,serif;
+  font-weight:500;
+}
+
+.hero h1 {
+  font-size:clamp(36px,6vw,70px);
+  line-height:1.15;
+  color:var(--gold-light);
+  text-shadow:0 4px 25px #000;
+  margin:0 0 20px;
+}
+
+.hero p {
+  font-family:"IM Fell English",serif;
+  font-size:21px;
+  color:#e8d9bd;
+  font-style:italic;
+}
+
+.button {
+  padding:13px 24px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#201722;
+  font-family:Cinzel,serif;
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.button:hover {
+  background:var(--gold-light);
+  transform:translateY(-2px);
+}
+
+.button.secondary {
+  background:transparent;
+  color:var(--gold-light);
+}
+
+.section {
+  max-width:1150px;
+  margin:auto;
+  padding:65px 25px;
+}
+
+.section-title {
+  color:var(--gold-light);
+  text-align:center;
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  text-align:center;
+  font-family:"IM Fell English",serif;
+  font-style:italic;
+  margin-bottom:35px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:24px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.card h3 { color:var(--gold-light); margin-top:0; }
+.card p { color:var(--muted); line-height:1.7; font-size:13px; }
+
+.card-icon {
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.content-page {
+  max-width:1050px;
+  margin:auto;
+  padding:65px 25px;
+  min-height:75vh;
+}
+
+.content-page h1 {
+  color:var(--gold-light);
+  text-align:center;
+  font-size:35px;
+}
+
+.divider {
+  height:1px;
+  background:var(--border);
+  margin:30px 0;
+}
+
+.character {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  cursor:pointer;
+}
+
+.character .portrait {
+  height:190px;
+  background:linear-gradient(145deg,#42304b,#1b1522);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:65px;
+  border:1px solid var(--border);
+}
+
+.character .role {
+  font-size:10px;
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.character-detail {
+  display:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  color:var(--cream);
+  font-family:"IM Fell English",serif;
+  font-size:16px;
+  line-height:1.6;
+}
+
+.character.open .character-detail { display:block; }
+
+.search {
+  width:100%;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:14px;
+  color:white;
+  margin-bottom:22px;
+}
+
+.book-layout {
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:30px;
+}
+
+.chapter-list {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.chapter-list button {
+  background:var(--panel);
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:12px;
+  text-align:left;
+  font-size:12px;
+}
+
+.chapter-list button.selected {
+  color:var(--gold-light);
+  border-color:var(--gold);
+}
+
+.book-text {
+  background:#e8dfca;
+  color:#302637;
+  padding:clamp(22px,5vw,55px);
+  min-height:500px;
+  box-shadow:0 10px 40px #0005;
+}
+
+.book-text h2 {
+  text-align:center;
+  color:#60476b;
+  font-size:25px;
+  margin-bottom:35px;
+}
+
+.book-text p {
+  font-family:"IM Fell English",serif;
+  font-size:18px;
+  line-height:1.85;
+  margin-bottom:19px;
+}
+
+.reader-controls {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
+}
+
+.reader-controls button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--gold-light);
+  padding:12px 18px;
+}
+
+.progress {
+  height:4px;
+  background:#493b4b;
+  margin:15px 0;
+}
+
+.progress-bar {
+  height:4px;
+  width:0;
+  background:var(--gold);
+  transition:.3s;
+}
+
+.map {
+  min-height:420px;
+  padding:25px;
+  background:
+    radial-gradient(ellipse,#665044 0%,#393047 65%,#241b2b 100%);
+  border:3px double var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+
+.map:before {
+  content:"THE FORGOTTEN KINGDOM";
+  position:absolute;
+  top:15px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#e8d0a0;
+  font-family:Cinzel,serif;
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+.map-place {
+  position:absolute;
+  background:#211925;
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  padding:10px;
+  font-family:Cinzel,serif;
+  font-size:11px;
+}
+
+.map-place:hover { background:#5b4161; }
+
+.map-info {
+  margin-top:20px;
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  min-height:100px;
+}
+
+.prophecy-box {
+  background:#e8dfca;
+  color:#35243c;
+  padding:35px;
+  font-family:"IM Fell English",serif;
+  font-size:21px;
+  line-height:1.7;
+  text-align:center;
+  min-height:170px;
+}
+
+footer {
+  padding:40px 20px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-family:"IM Fell English",serif;
+}
+
+.small { font-size:11px; color:var(--muted); }
+
+@media(max-width:760px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:74px;
+    left:0;
+    right:0;
+    background:#110d16;
+    padding:20px;
+    flex-direction:column;
+  }
+  nav.open { display:flex; }
+  .menu-button { display:block; }
+  .book-layout { grid-template-columns:1fr; }
+  .chapter-list {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+  }
+  .map { min-height:500px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE FORGOTTEN KINGDOM</div>
+  <button class="menu-button" onclick="toggleMenu()">MENU ☰</button>
+  <nav id="nav">
+    <button onclick="showPage('home')" class="active">Home</button>
+    <button onclick="showPage('story')">The Story</button>
+    <button onclick="showPage('characters')">Characters</button>
+    <button onclick="showPage('world')">World Atlas</button>
+    <button onclick="showPage('lore')">Kingdom Lore</button>
+    <button onclick="showPage('prophecies')">Prophecies</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">An ancient prophecy • A forgotten kingdom</div>
+      <h1>The Chronicles<br>of the Cabbage</h1>
+      <p>A tale of vegetables, prophecies and unfortunate choices.</p>
+      <br>
+      <button class="button" onclick="showPage('story')">ENTER THE STORY</button>
+      <button class="button secondary" onclick="showPage('characters')">MEET THE CHARACTERS</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The Kingdom Awaits</h2>
+    <p class="section-subtitle">Beyond the mountains of forgotten cheese lies a kingdom unlike any other.</p>
+
+    <div class="grid">
+      <div class="card" onclick="showPage('story')">
+        <div class="card-icon">📖</div>
+        <h3>The Story</h3>
+        <p>Read the complete tale of Eleanor and her increasingly unfortunate adventures.</p>
+      </div>
+      <div class="card" onclick="showPage('characters')">
+        <div class="card-icon">👑</div>
+        <h3>Characters</h3>
+        <p>Discover the heroes, villains, sausages and other questionable inhabitants.</p>
+      </div>
+      <div class="card" onclick="showPage('world')">
+        <div class="card-icon">🗺️</div>
+        <h3>World Atlas</h3>
+        <p>Explore the strange lands of the Forgotten Kingdom.</p>
+      </div>
+      <div class="card" onclick="showPage('prophecies')">
+        <div class="card-icon">🔮</div>
+        <h3>Prophecy Archive</h3>
+        <p>Discover ancient warnings. Most of them are probably unhelpful.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">A Message from the Archives</h2>
+    <div class="prophecy-box" id="homeQuote">
+      "May the willow forgive you, and may the cheese never learn your true name."
+    </div>
+  </section>
+</main>
+
+<!-- STORY -->
+
+<section id="story" class="page content-page">
+  <h1>The Sacred Chronicles</h1>
+  <p class="section-subtitle">Recorded in the seventh chapter of the Book of Unfortunate Vegetables.</p>
+
+  <div class="book-layout">
+    <aside>
+      <h3>Chapters</h3>
+      <div class="chapter-list" id="chapterList"></div>
+      <div class="divider"></div>
+      <p class="small">YOUR READING PROGRESS</p>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="small" id="progressText">0% completed</p>
+      <button class="button secondary" onclick="changeFont(-1)">A−</button>
+      <button class="button secondary" onclick="changeFont(1)">A+</button>
+    </aside>
+
+    <article>
+      <div class="book-text">
+        <h2 id="chapterTitle"></h2>
+        <div id="chapterContent"></div>
+      </div>
+      <div class="reader-controls">
+        <button onclick="changeChapter(-1)">← Previous</button>
+        <button onclick="bookmark()">☆ Bookmark</button>
+        <button onclick="changeChapter(1)">Next →</button>
+      </div>
+      <p class="small" id="bookmarkStatus"></p>
+    </article>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+
+<section id="characters" class="page content-page">
+  <h1>Character Compendium</h1>
+  <p class="section-subtitle">A collection of the kingdom's most distinguished and deeply questionable inhabitants.</p>
+  <input class="search" id="characterSearch" placeholder="Search the characters..." oninput="filterCharacters()">
+  <div class="grid" id="characterGrid"></div>
+</section>
+
+<!-- WORLD -->
+
+<section id="world" class="page content-page">
+  <h1>Atlas of the Forgotten Kingdom</h1>
+  <p class="section-subtitle">Here be monsters, accountants and several geographical misunderstandings.</p>
+
+  <div class="map">
+    <button class="map-place" style="top:22%;left:12%" onclick="placeInfo('Twilight Hill','A sleeping giant named Bernard. His knees were mistaken for geographical landmarks by generations of incompetent cartographers.')">Twilight Hill</button>
+    <button class="map-place" style="top:42%;left:56%" onclick="placeInfo('Thimblebottom','An upside-down village where livestock speak Latin and the baker was arrested for emotionally unavailable bread.')">Thimblebottom</button>
+    <button class="map-place" style="top:70%;left:15%" onclick="placeInfo('Eastern Marshes','The ancient turnip sleeps beneath these waters. It is best not to disturb it before breakfast.')">Eastern Marshes</button>
+    <button class="map-place" style="top:25%;left:72%" onclick="placeInfo('Drowned Cathedral','The site of the unfortunate moon and leek wedding. Seven bells hang beneath its highest arch.')">Drowned Cathedral</button>
+    <button class="map-place" style="top:75%;left:66%" onclick="placeInfo('Mountains of Forgotten Cheese','A mysterious range of mountains. Nobody knows why they smell of cheddar.')">Cheese Mountains</button>
+  </div>
+
+  <div class="map-info" id="mapInfo">
+    <h3 style="color:var(--gold-light)">Select a location</h3>
+    <p class="small">Click one of the locations on the map to discover its secrets.</p>
+  </div>
+</section>
+
+<!-- LORE -->
+
+<section id="lore" class="page content-page">
+  <h1>Royal Archives</h1>
+  <p class="section-subtitle">The history of a kingdom that probably should not exist.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>The Great Turnip Rebellion of 812</h3>
+      <p>The vegetable aristocracy attempted to overthrow the monarchy using spoons, damp socks and interpretive dance.</p>
+    </div>
+    <div class="card">
+      <h3>The Disappearance of Willow</h3>
+      <p>Geoffrey's sister vanished beneath the roots of the ancient turnip. Her disappearance would haunt him for nine hundred years.</p>
+    </div>
+    <div class="card">
+      <h3>The Great Peeling</h3>
+      <p>An ancient prophecy threatening to reduce every vegetable in the kingdom to a regrettable side dish.</p>
+    </div>
+    <div class="card">
+      <h3>The Ministry of Unnecessary Prophecies</h3>
+      <p>A government department devoted to recording warnings, issuing forms and making everything considerably more complicated.</p>
+    </div>
+    <div class="card">
+      <h3>The Seventh Bell</h3>
+      <p>The final bell of the Drowned Cathedral. Its ringing marked the end of an ancient spell.</p>
+    </div>
+    <div class="card">
+      <h3>The Forgotten Kingdom</h3>
+      <p>A land beyond the mountains of cheese, where time is soup and Tuesday is sometimes the answer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROPHECIES -->
+
+<section id="prophecies" class="page content-page">
+  <h1>The Prophecy Archive</h1>
+  <p class="section-subtitle">Ancient knowledge, questionable warnings and unsolicited vegetable advice.</p>
+
+  <div class="prophecy-box" id="prophecyBox">
+    The cabbage must remain beneath the moon...
+  </div>
+  <br>
+  <div style="text-align:center">
+    <button class="button" onclick="generateProphecy()">REVEAL ANOTHER PROPHECY</button>
+  </div>
+  <div class="divider"></div>
+  <h2 style="color:var(--gold-light)">The Ancient Warnings</h2>
+  <div class="grid" id="archiveGrid"></div>
+</section>
+
+<footer>
+  <p>THE CHRONICLES OF THE CABBAGE</p>
+  <p>May the cheese never learn your true name.</p>
+  <p class="small">An official record of the Forgotten Kingdom. Probably.</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  const btn = [...document.querySelectorAll('nav button')].find(b=>
+    b.getAttribute('onclick')?.includes("'"+id+"'")
+  );
+  if(btn) btn.classList.add('active');
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo(0,0);
+}
+
+function toggleMenu() {
+  document.getElementById('nav').classList.toggle('open');
+}
+
+// STORY CONTENT
+
+const chapters = [
+{
+title:"The Prophecy of the Unfortunate Vegetables",
+text:`The cabbage must remain beneath the moon until the seventh bell of the drowned cathedral, for should the frost take root in its leaves, the ancient turnip shall awaken beneath the eastern marshes and summon the twelve barefoot accountants of the forgotten kingdom.
+
+You must then retrieve the silver teaspoon from the mouth of the sleeping badger and carry it backwards through the valley of unmarried ghosts, taking great care not to make eye contact with the man who lives inside the soup.
+
+At precisely 4:17, a small door will appear in your left kneecap. Knock three times, whisper the name of the old king's dentist, and offer him one damp biscuit as payment.
+
+He will ask you a question. You must not answer, for the answer is Tuesday.
+
+If the red clouds begin to sing, abandon the cabbage immediately and seek shelter inside the nearest unmarried horse.
+
+Whatever you do, Eleanor, do not allow your toes to remember the fire, for the last woman who did so is still being chased across the ceiling by a very disappointed wizard named Geoffrey.
+
+May the willow forgive you, and may the cheese never learn your true name.`
+},
+{
+title:"Chapter I — The Chosen One",
+text:`And so it was written in the seventh chapter of the Book of Unfortunate Vegetables that Eleanor, having ignored the warnings of the ancient cabbage, was now bound by oath to the barefoot accountants of the forgotten kingdom.
+
+Little did she know that the biscuit she had offered Geoffrey was not, in fact, a biscuit, but the petrified remains of a very powerful moon wizard who had been missing since the winter of 1432.
+
+By the time the third bell rang, the sky had turned the colour of a bruised aubergine, and a thousand tiny frogs had gathered outside her window chanting the words "THE SPOON IS NOT YOURS" in increasingly aggressive Welsh accents.
+
+She looked towards the fireplace. The fire had gone out. In its place sat a small elderly man wearing nothing but a velvet bathrobe and a crown made entirely of boiled eggs.
+
+"Ah," he whispered, "you have arrived six minutes too early. This is most inconvenient."
+
+He explained that the twilight hill was not actually a hill, but a sleeping giant named Bernard, whose knees had been mistaken for geographical landmarks by generations of incompetent cartographers.
+
+"Where is the cabbage?" Eleanor demanded.
+
+The old man looked horrified.
+
+"YOU BROUGHT IT WITH YOU?"
+
+Suddenly, the floorboards began to tremble. Somewhere beneath the house, an enormous clock struck thirteen, followed by the unmistakable sound of a horse reversing into a cathedral.
+
+"We have very little time. The moon has discovered that it is being followed, the sun has filed for divorce, and the willow tree has begun producing counterfeit children."
+
+He handed Eleanor a map.
+
+It was completely blank, except for a small drawing of a disappointed pigeon and the words:
+
+GO WHERE THE SPOON REMEMBERS.
+
+Before she could ask what this meant, the old man dissolved into seventeen butterflies, three of which immediately began arguing over inheritance rights.
+
+Outside, the frogs had stopped chanting.
+
+They were now wearing suits.
+
+At their head stood a tall figure in a magnificent purple cloak, carrying a briefcase made from the hide of an ancient aubergine.
+
+His name was Lord Crumblewick.
+
+"Eleanor," he announced, "the council has decided that you are the chosen one."
+
+"The chosen one for what?"
+
+Lord Crumblewick opened his briefcase.
+
+Inside was a single, slightly warm potato.
+
+"To prevent the Great Peeling."
+
+And with that, the moon turned around, looked directly at the earth, and quietly whispered:
+
+"Not again."
+
+Somewhere in the distance, Geoffrey the wizard sneezed so violently that an entire village of sentient mushrooms lost their citizenship.
+
+The prophecy had begun.
+
+And Eleanor still had cold toes.`
+},
+{
+title:"Chapter II — The Great Peeling",
+text:`Eleanor stood before the gates of the ancient kingdom, clutching the mysterious potato in one hand and the blank map in the other.
+
+The frogs had disappeared.
+
+This was concerning.
+
+A cold wind swept across the valley. Somewhere in the distance, a church bell rang backwards, followed by the faint sound of a man shouting at a goose.
+
+Lord Crumblewick adjusted his spectacles.
+
+"To the village of Thimblebottom, naturally. There we shall seek the counsel of the Three Elderly Sausages."
+
+"The what?"
+
+"The Three Elderly Sausages. They are the last surviving members of the original vegetable council."
+
+They travelled north for seven days and seven nights, although the journey itself took approximately eleven minutes because the roads had recently been shortened by a disgruntled wizard.
+
+On the eighth morning, they arrived at Thimblebottom.
+
+Every house had been built upside down, the livestock were speaking fluent Latin, and the local baker had been arrested for selling bread that was emotionally unavailable.
+
+At the centre of the village stood three sausages wearing magnificent golden crowns.
+
+The first was Sir Reginald of the Breakfast Realm.
+
+The second was Baron Frankfurter, although nobody knew why, as he was clearly a Cumberland.
+
+The third refused to give his name.
+
+"YOU HAVE BROUGHT THE POTATO," they cried in unison.
+
+"What does it do?" Eleanor asked.
+
+"Nothing," replied the Baron. "It is a potato."
+
+Then the earth split open.
+
+From beneath the village emerged a colossal creature made entirely of tangled roots.
+
+It was Bernard.
+
+Across his forehead was carved a message:
+
+THE WILLOW HAS BEEN BETRAYED.
+
+"The willow has taken a husband," Bernard thundered.
+
+The potato began to glow.
+
+A tiny green hand emerged from its surface holding a note.
+
+DO NOT TRUST THE MAN NAMED GEOFFREY.
+
+At that precise moment, the clouds parted.
+
+A figure descended from the heavens, riding upon a magnificent white donkey with the wings of a pigeon.
+
+It was Geoffrey.
+
+He wore a purple robe, a crown of melted chocolate and a pair of enormous spectacles.
+
+And he was holding a spoon.
+
+"Good evening, Eleanor. I see you've found my potato."
+
+Geoffrey raised the spoon towards the sky.
+
+"Now, we shall begin the Second Breakfast of the Damned."
+
+"What have you done?"
+
+Geoffrey smiled.
+
+"I have peeled the unpeelable."
+
+Every vegetable in the kingdom began to scream.
+
+And the cabbage was nowhere to be found.
+
+The Great Peeling had begun.`
+},
+{
+title:"Chapter III — The Unfortunate Wedding",
+text:`The first thing Eleanor noticed was that the moon had begun wearing a veil.
+
+The second thing she noticed was that Lord Crumblewick was crying into his briefcase.
+
+The third thing was that the enormous winged donkey had landed on Bernard's chest and was demanding to speak to the manager.
+
+"Geoffrey," Eleanor said, "where is the cabbage?"
+
+"The cabbage has gone to the wedding."
+
+"What wedding?"
+
+"The moon's."
+
+"Who is it marrying?"
+
+"A leek."
+
+The wedding was being held at the Drowned Cathedral, a place that had sunk beneath the marshes after the bishop attempted to baptise a particularly stubborn hippo.
+
+The moon had agreed to marry the leek in exchange for a promise that it would stop following her around at night.
+
+They travelled across the marsh aboard a boat shaped like a giant teaspoon.
+
+At the centre of the marsh stood the Drowned Cathedral. Its towers emerged from the water like the fingers of a buried king.
+
+Seven bells hung beneath its highest arch.
+
+Only six were visible.
+
+And beside the clock, tied to the altar with a ribbon of moonlight, sat the cabbage.
+
+It looked furious.
+
+"YOU'RE LATE," it shouted.
+
+Geoffrey appeared at the cathedral doors.
+
+"Once the seventh bell rings, the Great Peeling will begin."
+
+Eleanor looked at the wizard's spoon.
+
+Then at the potato.
+
+Then at the cabbage.
+
+She finally understood.
+
+The potato was not a weapon. It was a key.
+
+And Geoffrey was not trying to destroy the vegetables.
+
+He was trying to reverse an ancient spell.
+
+But he had forgotten the one thing that could never be peeled.
+
+A promise.`
+},
+{
+title:"Chapter IV — The Spoon That Remembered",
+text:`The cathedral doors slammed shut.
+
+Geoffrey raised his spoon.
+
+"I have spent nine hundred years preparing for this moment."
+
+"Doing what?" Eleanor asked.
+
+"Being misunderstood."
+
+He opened his robe and produced a ledger bound in what appeared to be the skin of an extremely judgmental sofa.
+
+Its pages were filled with diagrams, recipes, apologies and one detailed drawing of a duck wearing the crown jewels.
+
+The cabbage rustled angrily.
+
+"CAN SOMEONE PLEASE UNTIE ME BEFORE I BECOME A SALAD?"
+
+Twelve barefoot accountants rose from the floor.
+
+Their leader demanded proof of the cabbage's identity, a witness signature and three years of audited leaf growth.
+
+Then the mysterious third sausage stepped forward.
+
+"I am not a sausage."
+
+Beneath the casing was a small elderly man with a magnificent moustache.
+
+"I am the old king's dentist."
+
+Eleanor remembered the prophecy. The damp biscuit. The silver teaspoon.
+
+She handed over the petrified biscuit.
+
+The cathedral shuddered.
+
+A silver door appeared in Eleanor's left kneecap.
+
+Inside was a tiny room containing a silver teaspoon, a sleeping badger and a portrait of Geoffrey as a young man.
+
+The badger opened one eye.
+
+"Time is a soup. You have been stirring it from the wrong end."
+
+The moment Eleanor touched the teaspoon, memories flooded through her.
+
+She saw Geoffrey as a young apprentice, standing beneath the willow tree beside a little girl with bright eyes and a crown of daisies.
+
+The girl was laughing.
+
+They had planted a cabbage together and promised to create a kingdom where nobody would ever be hungry, frightened or alone.
+
+Then the Great Peeling had come.
+
+The girl had vanished beneath the roots of the ancient turnip.
+
+"Who was she?" Eleanor asked.
+
+Geoffrey lowered his spoon.
+
+"My sister. Willow."
+
+The willow tree had not taken a husband.
+
+It had been trying to remember its daughter.
+
+"You don't have to peel the world to bring her back," Eleanor told him.
+
+The seventh bell began to move.`
+},
+{
+title:"Chapter V — The Last Bell",
+text:`The seventh bell swung above the cathedral.
+
+Geoffrey held out his hand.
+
+"Give me the spoon, Eleanor. I can bring Willow back."
+
+"And what happens to everyone else?"
+
+"Everything must be peeled away."
+
+Eleanor held the silver teaspoon above the potato.
+
+The potato cracked open.
+
+A warm golden light spilled across the cathedral, and from within came the sound of a tiny voice.
+
+"Honestly, Geoffrey. You always did make a mess of breakfast."
+
+A girl stepped out of the light.
+
+She was no taller than Eleanor's knee, with a crown of daisies and a green cloak stitched from willow leaves.
+
+"Willow?"
+
+The girl smiled.
+
+"Hello, silly."
+
+The ancient tree outside the cathedral gave a great shudder.
+
+Geoffrey took one step towards his sister.
+
+"I thought I had lost you."
+
+"You can't keep someone by unmaking the world around them."
+
+The seventh bell rang.
+
+Its sound rolled through the cathedral, across the marshes and over the mountains of forgotten cheese.
+
+The ancient turnip stirred beneath the eastern marshes.
+
+"THE KINGDOM SHALL BE PEELED," it thundered.
+
+Eleanor stepped forward.
+
+"No."
+
+The turnip blinked.
+
+"No?"
+
+"No. We're having breakfast."
+
+Eleanor placed the cabbage at the centre of the altar. She put the potato beside it, the silver teaspoon across its leaves, and the old king's dentist's biscuit on top.
+
+Then she invited everyone to share.
+
+The turnip stared.
+
+"YOU CANNOT DEFEAT ME WITH A MEAL."
+
+"Maybe not," said Eleanor. "But you can join us."
+
+Then a tiny root curled out from beneath its enormous chin.
+
+"Is there any butter?"
+
+The spell broke.
+
+Frost melted from the cabbage. The marsh water turned clear. The cathedral bells rang in harmony.
+
+The twelve barefoot accountants dissolved their department and opened a bakery specialising in emotionally available bread.
+
+Geoffrey sat beneath the willow tree with his sister.
+
+For the first time in nine hundred years, he did not carry a spoon.
+
+He simply listened.
+
+Eleanor watched them from the edge of the marsh.
+
+"Go home. Have a bath. Warm my toes."
+
+A noble quest indeed.`
+},
+{
+title:"Epilogue — Beneath the Moon",
+text:`Years later, when the kingdom had settled into a peace so ordinary that people began complaining about the weather again, Eleanor returned to the hill beneath the willow.
+
+The ancient tree had grown wide and strong.
+
+Geoffrey and Willow lived in a small cottage nearby. They argued about gardening, borrowed each other's socks and had become quite unbearable at family dinners.
+
+Bernard had become a respected landmark and was officially listed on maps as a hill, despite his repeated objections that he was a person.
+
+The moon had remained unmarried.
+
+The leek had moved to the coast and opened a seaside hotel.
+
+As for the cabbage, it sat beneath the willow in a little glasshouse, where it was watered every morning and allowed to complain about absolutely anything it liked.
+
+On the anniversary of the seventh bell, Eleanor placed a small silver teaspoon beside it.
+
+"Just in case," she said.
+
+The cabbage rustled.
+
+"YOU'RE LATE."
+
+Eleanor smiled.
+
+"By how much?"
+
+"THREE MINUTES."
+
+"Terrible."
+
+She sat beneath the tree and looked up at the moon.
+
+Her toes were warm. The fire in the cottage burned gently, and no wizard was chasing anyone across the ceiling.
+
+For once, there was no prophecy.
+
+No ancient turnip.
+
+No suspicious soup.
+
+No tiny door in her kneecap.
+
+Just the quiet sound of leaves moving in the evening breeze.
+
+Then a small envelope fell from the sky.
+
+Inside was a single note.
+
+Dear Eleanor,
+
+The kingdom is safe. The willow is happy. The turnip has taken up pottery, with frankly disastrous results.
+
+I fear this may be the beginning of another adventure.
+
+Yours, in gratitude and mild embarrassment,
+
+Geoffrey.
+
+Eleanor folded the letter and tucked it into her pocket.
+
+She looked at the cabbage.
+
+The cabbage looked back.
+
+"Absolutely not," she said.
+
+The cabbage sighed.
+
+And somewhere, far beneath the eastern marshes, a tiny bell rang once.
+
+But this time, Eleanor did not get up.
+
+For the prophecy had been fulfilled, the kingdom had been saved, and the world had finally learned the most important lesson of all:
+
+Not every mystery needs solving.
+
+Not every vegetable needs peeling.
+
+And sometimes, the greatest magic in the forgotten kingdom is simply having somewhere warm to put your feet.
+
+THE END.`
+}
+];
+
+let currentChapter = 0;
+let fontSize = 18;
+
+function renderChapters() {
+  const list = document.getElementById('chapterList');
+  list.innerHTML = '';
+  chapters.forEach((chapter,i)=>{
+    const btn = document.createElement('button');
+    btn.textContent = chapter.title;
+    btn.className = i===currentChapter ? 'selected':'';
+    btn.onclick = ()=>selectChapter(i);
+    list.appendChild(btn);
+  });
+}
+
+function selectChapter(i) {
+  currentChapter = Math.max(0,Math.min(chapters.length-1,i));
+  document.getElementById('chapterTitle').textContent = chapters[currentChapter].title;
+  document.getElementById('chapterContent').innerHTML =
+    chapters[currentChapter].text.split(/\n\n+/).map(p=>'<p>'+escapeHTML(p).replace(/\n/g,'<br>')+'</p>').join('');
+  document.getElementById('chapterContent').style.fontSize=fontSize+'px';
+  renderChapters();
+  localStorage.setItem('cabbageChapter',currentChapter);
+  const progress = Math.round((currentChapter+1)/chapters.length*100);
+  document.getElementById('progressBar').style.width=progress+'%';
+  document.getElementById('progressText').textContent=progress+'% completed';
+  document.getElementById('bookmarkStatus').textContent='';
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function changeChapter(direction) {
+  selectChapter(currentChapter+direction);
+}
+
+function changeFont(amount) {
+  fontSize=Math.max(14,Math.min(26,fontSize+amount));
+  document.getElementById('chapterContent').style.fontSize=fontSize+'px';
+}
+
+function bookmark() {
+  localStorage.setItem('cabbageBookmark',currentChapter);
+  document.getElementById('bookmarkStatus').textContent='★ Bookmark saved!';
+}
+
+// CHARACTER COMPENDIUM
+
+const characters = [
+{name:'Eleanor',role:'The Chosen One',icon:'👑',desc:'The unlikely heroine of the prophecy. Tasked with saving the kingdom, she possesses remarkable courage, common sense and an increasingly justified distrust of potatoes.'},
+{name:'Geoffrey',role:'The Disappointed Wizard',icon:'🧙',desc:'An ancient wizard whose grief over his sister Willow led him to attempt to reverse the Great Peeling. Powerful, misunderstood and dangerously fond of spoons.'},
+{name:'Lord Crumblewick',role:'Nobleman',icon:'🎩',desc:'A representative of the Ministry of Unnecessary Prophecies. Carries an aubergine briefcase and takes every administrative procedure extremely seriously.'},
+{name:'Bernard',role:'The Sleeping Giant',icon:'🌳',desc:'A colossal creature mistaken for a geographical landmark for eleven hundred years. His knees have confused generations of cartographers.'},
+{name:'Willow',role:'The Lost Sister',icon:'🌿',desc:'Geoffrey’s beloved sister, lost beneath the roots of the ancient turnip. Her disappearance is the tragedy at the heart of the kingdom.'},
+{name:'Sir Reginald',role:'Elderly Sausage',icon:'🌭',desc:'A distinguished member of the Breakfast Realm and one of the last surviving members of the original vegetable council.'},
+{name:'Baron Frankfurter',role:'Elderly Sausage',icon:'🌭',desc:'A sausage of questionable aristocratic credentials. Despite his title, he is clearly a Cumberland.'},
+{name:'The Third Sausage',role:'The Old King’s Dentist',icon:'🦷',desc:'A mysterious sausage who is, in fact, the old king’s dentist. His pension arrangements are excellent.'},
+{name:'The Ancient Turnip',role:'Ancient Being',icon:'🥔',desc:'A colossal root creature sleeping beneath the eastern marshes. Its awakening threatens to unleash the Great Peeling.'},
+{name:'The Cabbage',role:'The Ancient Witness',icon:'🥬',desc:'The central object of the prophecy. Opinionated, impatient and extremely vocal about being left alone with clergy.'},
+{name:'The Moon',role:'Celestial Entity',icon:'🌙',desc:'A celestial being with a complicated romantic history involving a suspiciously large leek.'},
+{name:'The Twelve Accountants',role:'Forgotten Officials',icon:'📜',desc:'Barefoot bureaucrats who demand audited leaf growth, identity documents and an unreasonable amount of paperwork.'}
+];
+
+function renderCharacters(filter='') {
+  const grid=document.getElementById('characterGrid');
+  grid.innerHTML='';
+  characters.filter(c=>(c.name+' '+c.role+' '+c.desc).toLowerCase().includes(filter.toLowerCase())).forEach(c=>{
+    const card=document.createElement('div');
+    card.className='card character';
+    card.innerHTML=`
+      <div class="portrait">${c.icon}</div>
+      <div class="role">${c.role}</div>
+      <h3>${c.name}</h3>
+      <p>Discover character details ↓</p>
+      <div class="character-detail">${c.desc}</div>`;
+    card.onclick=()=>card.classList.toggle('open');
+    grid.appendChild(card);
+  });
+}
+
+function filterCharacters() {
+  renderCharacters(document.getElementById('characterSearch').value);
+}
+
+// WORLD MAP
+
+function placeInfo(name,description) {
+  document.getElementById('mapInfo').innerHTML=
+    '<h3 style="color:var(--gold-light)">'+escapeHTML(name)+'</h3><p>'+escapeHTML(description)+'</p>';
+}
+
+// PROPHECIES
+
+const prophecies = [
+"The cabbage must remain beneath the moon until the seventh bell.",
+"Never trust a man who carries a spoon in his left shoe.",
+"When the red clouds sing, seek shelter inside an unmarried horse.",
+"The answer is Tuesday. It has always been Tuesday.",
+"Beware the willow that bears counterfeit children.",
+"The ancient turnip shall awaken when the frost takes root.",
+"Do not allow your toes to remember the fire.",
+"Where the spoon remembers, the kingdom shall forget.",
+"The moon shall marry a leek, and the heavens shall demand an invoice.",
+"May the cheese never learn your true name.",
+"One damp biscuit shall open the door to the forgotten kingdom.",
+"The man inside the soup knows more than he admits."
+];
+
+function generateProphecy() {
+  const choice=prophecies[Math.floor(Math.random()*prophecies.length)];
+  document.getElementById('prophecyBox').textContent='“'+choice+'”';
+}
+
+function renderArchive() {
+  const grid=document.getElementById('archiveGrid');
+  grid.innerHTML='';
+  prophecies.forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML='<div class="role">PROPHECY '+String(i+1).padStart(2,'0')+'</div><p>'+escapeHTML(p)+'</p>';
+    grid.appendChild(card);
+  });
+}
+
+// INITIALISE
+
+const saved=Number(localStorage.getItem('cabbageChapter'));
+if(Number.isInteger(saved) && saved>=0 && saved<chapters.length) currentChapter=saved;
+selectChapter(currentChapter);
+renderCharacters();
+renderArchive();
+
+</script>
+</body>
+</html>
